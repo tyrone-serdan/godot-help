@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://cwuktw4cl5mc0"]
+
+[ext_resource type="Script" path="res://Player.gd" id="1_iggls"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6u02b"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_drqne"]
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_iggls")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_6u02b")
+
+[node name="Texture" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_drqne")

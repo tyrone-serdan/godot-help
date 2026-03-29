@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://ckv1ld6l6aaql"]
+
+[ext_resource type="Script" path="res://platform.gd" id="1_unrxg"]
+[ext_resource type="Shader" path="res://fade.gdshader" id="2_6gmq4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f2s2s"]
+size = Vector3(3, 1, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_soxfe"]
+size = Vector3(3, 1, 3)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d1nkg"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_6gmq4")
+shader_parameter/alpha = 1.0
+
+[node name="Platform" type="StaticBody3D"]
+script = ExtResource("1_unrxg")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_f2s2s")
+
+[node name="Texture" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_soxfe")
+skeleton = NodePath("../Collider")
+surface_material_override/0 = SubResource("ShaderMaterial_d1nkg")
+
+[node name="RespawnTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="WarningTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="RespawnTimer" to="." method="_on_respawn_timer_timeout"]
+[connection signal="timeout" from="WarningTimer" to="." method="_on_warning_timer_timeout"]
